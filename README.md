@@ -40,9 +40,6 @@ Funciona en ordenador, tablet, móvil y **pantallas táctiles tipo quiosco**, in
   📝 Enunciado  ──►  🧫 Tubo de mezcla  ──►  🌡️ Programa  ──►  ✅ Verificar
                     (volúmenes a mano)     (etapas y ciclos)
 ```
-
-El tubo se dibuja en capas de colores con la proporción de cada reactivo y en distintos tamaños estándar.
-
 ---
 
 ## 🌍 Más características
