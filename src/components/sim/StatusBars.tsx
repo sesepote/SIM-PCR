@@ -6,6 +6,7 @@ import { AMBIENT, buildSegments, stateAt, totalDuration } from "@/lib/pcr/simula
 import { formatTime } from "@/lib/pcr/types";
 import { useT } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
+import logo from "@/assets/logo-simpcr.png";
 
 export function StatusBars({ section, menu = false, children }: { section: string; menu?: boolean; children: ReactNode }) {
   const t = useT();
@@ -47,9 +48,7 @@ export function StatusBars({ section, menu = false, children }: { section: strin
     <main className={cn("flex h-dvh min-w-0 flex-col overflow-hidden", menu ? "relative items-center bg-menu-bg font-body text-ice-soft" : "bg-background text-foreground")}>
       <header className={cn("z-20 w-full shrink-0 border-b px-5 py-3 sm:px-8", menu ? "border-ice/15 bg-menu-bg" : "border-border bg-panel")}>
         <div className={cn("mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-x-5 gap-y-2 font-mono text-[11px] uppercase sm:text-xs", menu ? "text-ice/75" : "text-muted-foreground")}>
-          <span className={cn("font-display font-semibold", menu ? "text-ice-soft" : "text-foreground")}>
-            SIM-PCR <span className={cn("font-normal", menu ? "text-ice/50" : "text-muted-foreground")}>/ {section}</span>
-          </span>
+          <img src={logo} alt={`SIM-PCR — ${section}`} className="h-8 w-8 shrink-0 sm:h-9 sm:w-9" />
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 tabular-nums">
             <span className="whitespace-nowrap">{t.status.block} <strong className={cn("ml-1 font-medium", menu ? "text-ice-soft" : "text-foreground")}>{temp.toFixed(1)} °C</strong></span>
             <span className="whitespace-nowrap">{t.status.lid} <strong className={cn("ml-1 font-medium", menu ? "text-ice-soft" : "text-foreground")}>{lid.toFixed(1)} °C</strong></span>
