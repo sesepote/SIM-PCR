@@ -10,6 +10,7 @@
 <!-- LOVABLE:END -->
 
 ## Architecture rules
+- Escape raw NUL bytes in HTML responses through src/html-response.ts from src/server.ts; use a byte stream transform to preserve SSR streaming, UTF-8 and JavaScript identifiers, leaving non-HTML responses untouched.
 - Apply response security headers in src/server.ts using src/security-headers.ts; public/_headers covers static nosniff only, because Cloudflare asset rules do not cover SSR responses. Keep frame origins in FRAME_ANCESTORS and defer resource CSP until explicitly requested.
 - The home menu reserves circular sizing with aspect-ratio, non-shrinking zero-minimum grid tracks, and explicit mobile status rows; avoid rigid viewport heights so small screens and zoom retain scrolling.
 - PCR logic (Tm, protocol generator, simulation, exercise evaluation) lives as pure functions in `src/lib/pcr/`; UI only calls them, so calculator and training share one rule set.
