@@ -10,6 +10,7 @@
 <!-- LOVABLE:END -->
 
 ## Architecture rules
+- Apply response security headers in src/server.ts using src/security-headers.ts; public/_headers covers static nosniff only, because Cloudflare asset rules do not cover SSR responses. Keep frame origins in FRAME_ANCESTORS and defer resource CSP until explicitly requested.
 - The home menu reserves circular sizing with aspect-ratio, non-shrinking zero-minimum grid tracks, and explicit mobile status rows; avoid rigid viewport heights so small screens and zoom retain scrolling.
 - PCR logic (Tm, protocol generator, simulation, exercise evaluation) lives as pure functions in `src/lib/pcr/`; UI only calls them, so calculator and training share one rule set.
 - Exercises are independent JSON files in root `ejercicios/` (list order from an `order` field), accessed only by `src/lib/ejercicios.server.ts` via server functions; each create/edit/delete touches exactly one file so changes never rewrite the folder. In production builds with GITHUB_TOKEN set (repo fixed in code; local Vite dev writes to disk), writes are single-file commits via the GitHub API (`ejercicios.github.server.ts`) because Cloudflare Pages has no writable disk.

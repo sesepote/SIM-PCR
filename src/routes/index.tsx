@@ -68,7 +68,9 @@ function MainMenu() {
 
       {/* En pantallas estrechas el termociclador queda entre los otros dos. */}
       <nav aria-label={t.menu.nav} className="menu-spheres">
-        {SPHERES.map(({ to, icon: Icon, title, center }) => (
+        {SPHERES.map(({ to, icon: Icon, title, center }) => {
+          const Heading = center ? "h1" : "h2";
+          return (
           <Link
             key={to}
             to={to}
@@ -97,7 +99,7 @@ function MainMenu() {
               className={center ? "size-7 text-ice sm:size-10" : "size-6 text-ice sm:size-8"}
               strokeWidth={1.25}
             />
-            <h2
+            <Heading
               className={`mt-3 text-center font-display leading-tight uppercase ${
                 center ? "px-3 text-base font-bold sm:px-8 sm:text-2xl md:text-3xl" : "px-3 text-sm font-medium sm:px-6 sm:text-lg"
               }`}
@@ -107,14 +109,15 @@ function MainMenu() {
                   {line}
                 </span>
               ))}
-            </h2>
+            </Heading>
             {center && (
               <p className="mt-2 text-[9px] font-medium text-ice-label uppercase sm:mt-4 sm:text-[11px]">
                 {t.menu.main}
               </p>
             )}
           </Link>
-        ))}
+          );
+        })}
       </nav>
 
     </StatusBars>

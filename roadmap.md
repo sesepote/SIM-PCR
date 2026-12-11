@@ -18,3 +18,4 @@
 - [x] Actualizar creador y editor con tubos y respuestas manuales, conservando los ejercicios anteriores.
 - [x] Sustituir la lista pública de docentes por usuario y contraseña; comprobar acceso y edición.
 - [x] Estabilizar el menú de inicio y comprobar carga de fuentes, idiomas y desplazamiento en móvil y escritorio.
+- [x] Usar h1 en la esfera central sin cambiar su aspecto; añadir nosniff y autorizar el marco IONOS sin una CSP de recursos.
