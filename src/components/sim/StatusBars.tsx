@@ -45,10 +45,10 @@ export function StatusBars({ section, menu = false, children }: { section: strin
   const statusLabel = t.status[status];
 
   return (
-    <main className={cn("flex h-dvh min-w-0 flex-col overflow-hidden", menu ? "relative items-center bg-menu-bg font-body text-ice-soft" : "bg-background text-foreground")}>
+    <main className={cn("flex h-dvh min-w-0 flex-col overflow-hidden", menu ? "menu-layout relative items-center bg-menu-bg font-body text-ice-soft" : "bg-background text-foreground")}>
       <header className={cn("z-20 w-full shrink-0 border-b px-5 py-3 sm:px-8", menu ? "border-ice/15 bg-menu-bg" : "border-border bg-panel")}>
         <div className={cn("mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-x-5 gap-y-2 font-mono text-[11px] uppercase sm:text-xs", menu ? "text-ice-label" : "text-muted-foreground")}>
-          <img src={logo} alt={`SIM-PCR — ${section}`} className="h-8 w-8 shrink-0 sm:h-9 sm:w-9" />
+          <img src={logo} alt={`SIM-PCR — ${section}`} width={36} height={36} className="h-8 w-8 shrink-0 sm:h-9 sm:w-9" />
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 tabular-nums">
             <span className="whitespace-nowrap">{t.status.block} <strong className={cn("ml-1 font-medium", menu ? "text-ice-soft" : "text-foreground")}>{temp.toFixed(1)} °C</strong></span>
             <span className="whitespace-nowrap">{t.status.lid} <strong className={cn("ml-1 font-medium", menu ? "text-ice-soft" : "text-foreground")}>{lid.toFixed(1)} °C</strong></span>

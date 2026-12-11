@@ -17,3 +17,4 @@
 - [x] Ejercicios como archivos independientes; editar, clonar y borrar solo en modo docente.
 - [x] Actualizar creador y editor con tubos y respuestas manuales, conservando los ejercicios anteriores.
 - [x] Sustituir la lista pública de docentes por usuario y contraseña; comprobar acceso y edición.
+- [x] Estabilizar el menú de inicio y comprobar carga de fuentes, idiomas y desplazamiento en móvil y escritorio.

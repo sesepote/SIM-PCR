@@ -10,6 +10,7 @@
 <!-- LOVABLE:END -->
 
 ## Architecture rules
+- The home menu reserves circular sizing with aspect-ratio, non-shrinking zero-minimum grid tracks, and explicit mobile status rows; avoid rigid viewport heights so small screens and zoom retain scrolling.
 - PCR logic (Tm, protocol generator, simulation, exercise evaluation) lives as pure functions in `src/lib/pcr/`; UI only calls them, so calculator and training share one rule set.
 - Exercises are independent JSON files in root `ejercicios/` (list order from an `order` field), accessed only by `src/lib/ejercicios.server.ts` via server functions; each create/edit/delete touches exactly one file so changes never rewrite the folder. In production builds with GITHUB_TOKEN set (repo fixed in code; local Vite dev writes to disk), writes are single-file commits via the GitHub API (`ejercicios.github.server.ts`) because Cloudflare Pages has no writable disk.
 - Teacher accounts live in `docentes/docentes.json` with PBKDF2 hashes (Web Crypto, works on Workers) and every protected server function re-checks credentials; the client teacher session is memory-only (`teacher-session.ts`), closes manually or after inactivity, and editor screens hold it open, so kiosk students never see edit/delete controls.

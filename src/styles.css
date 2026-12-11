@@ -218,7 +218,7 @@
 .page-slide-right { animation: page-in-right 260ms ease-out; }
 
 /* Composition scientifique : trois accès principaux et le glosario en dessous. */
-.menu-spheres { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1.35fr 1fr; grid-template-rows: auto auto; align-items: center; justify-items: center; gap: 28px 36px; width: min(100%, 1100px); margin: auto; padding: 42px 32px; }
+.menu-spheres { position: relative; z-index: 1; display: grid; flex-shrink: 0; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr); grid-template-rows: auto auto; align-items: center; justify-items: center; gap: 28px 36px; width: min(100%, 1100px); margin: auto; padding: 42px 32px; }
 .menu-sphere { display: flex; position: relative; flex-direction: column; align-items: center; justify-content: center; aspect-ratio: 1; width: min(100%, 230px); border-radius: 50%; border: 1px solid color-mix(in oklch, var(--ice) 25%, transparent); background: var(--bubble); box-shadow: var(--sphere-shadow); transition: transform 180ms, border-color 180ms; }
 .menu-sphere:active { transform: scale(0.96); }
 .menu-sphere:focus-visible { outline: 2px solid var(--ice); outline-offset: 6px; }
@@ -247,7 +247,14 @@
 .pcr-drift { animation: pcr-drift 34s linear infinite; }
 @keyframes pcr-drift { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -300; } }
 @media (max-width: 639px) {
-  .menu-spheres { grid-template-columns: 1fr 1fr; gap: 20px 18px; padding: 28px 20px; max-width: 450px; }
+  /* Explicit rows stay stable while fonts and saved program names arrive; no fixed bar heights. */
+  .menu-layout > header > div { display: grid; grid-template-columns: 32px minmax(0, 1fr); }
+  .menu-layout > header > div > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 8px; }
+  .menu-layout > header > div > div > [role="status"] { grid-column: 1 / -1; }
+  .menu-layout > footer > div:first-child { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .menu-layout > footer > div:first-child > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 8px; }
+  .menu-layout > footer > div:first-child > div > span:last-child { grid-column: 1 / -1; }
+  .menu-spheres { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 18px; padding: 28px 20px; max-width: 450px; }
   .menu-sphere-primary { grid-column: 1 / -1; grid-row: 1; width: 210px; }
   .menu-sphere-calculator { grid-column: 1; grid-row: 2; }
   .menu-sphere-exercises { grid-column: 2; grid-row: 2; }
