@@ -145,7 +145,7 @@ export function MasterMixCalculator({ onChange, initial }: { onChange?: (value: 
                 )}
               >
                 <span className="block text-sm font-medium">{tr(p.name)}</span>
-                <span className={cn("block text-xs text-muted-foreground", polymeraseId === p.id && "text-amber-foreground/70")}>
+                <span className={cn("block text-xs text-muted-foreground", polymeraseId === p.id && "text-amber-foreground")}>
                   {tr("Tampón {x}x · {u} U por 50 µL", { x: p.bufferX, u: p.unitsPer50 })}
                 </span>
               </Button>
@@ -159,7 +159,7 @@ export function MasterMixCalculator({ onChange, initial }: { onChange?: (value: 
             >
               <span className="min-w-0">
                 <span className="block text-sm font-medium">{tr("Más polimerasas…")}</span>
-                <span className={cn("block truncate text-xs text-muted-foreground", !["taq", "hs-taq"].includes(polymeraseId) && "text-amber-foreground/70")}>
+                <span className={cn("block truncate text-xs text-muted-foreground", !["taq", "hs-taq"].includes(polymeraseId) && "text-amber-foreground")}>
                   {tr(pol.name)}
                 </span>
               </span>
@@ -273,7 +273,7 @@ export function MasterMixCalculator({ onChange, initial }: { onChange?: (value: 
                     )}
                   >
                     <span className="block text-sm font-medium">{tr(p.name)}</span>
-                    <span className={cn("block text-xs text-muted-foreground", polymeraseId === p.id && "text-amber-foreground/70")}>
+                    <span className={cn("block text-xs text-muted-foreground", polymeraseId === p.id && "text-amber-foreground")}>
                       {tr("Tampón {x}x · {u} U por 50 µL", { x: p.bufferX, u: p.unitsPer50 })}
                     </span>
                   </Button>

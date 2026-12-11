@@ -94,7 +94,7 @@ function MainMenu() {
             )}
 
             <Icon
-              className={center ? "size-7 text-ice sm:size-10" : "size-6 text-ice/70 sm:size-8"}
+              className={center ? "size-7 text-ice sm:size-10" : "size-6 text-ice sm:size-8"}
               strokeWidth={1.25}
             />
             <h2
@@ -109,7 +109,7 @@ function MainMenu() {
               ))}
             </h2>
             {center && (
-              <p className="mt-2 text-[9px] font-medium text-ice/60 uppercase sm:mt-4 sm:text-[11px]">
+              <p className="mt-2 text-[9px] font-medium text-ice-label uppercase sm:mt-4 sm:text-[11px]">
                 {t.menu.main}
               </p>
             )}

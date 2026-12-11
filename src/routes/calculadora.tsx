@@ -331,7 +331,7 @@ function Calculator() {
                     )}
                   >
                     <span className="block text-sm font-medium">{tr(p.name)}</span>
-                    <span className={cn("block text-xs text-muted-foreground", input.polymeraseId === p.id && "text-amber-foreground/70")}>
+                    <span className={cn("block text-xs text-muted-foreground", input.polymeraseId === p.id && "text-amber-foreground")}>
                       {tr(p.note)}
                     </span>
                   </button>

@@ -47,7 +47,7 @@ export function StatusBars({ section, menu = false, children }: { section: strin
   return (
     <main className={cn("flex h-dvh min-w-0 flex-col overflow-hidden", menu ? "relative items-center bg-menu-bg font-body text-ice-soft" : "bg-background text-foreground")}>
       <header className={cn("z-20 w-full shrink-0 border-b px-5 py-3 sm:px-8", menu ? "border-ice/15 bg-menu-bg" : "border-border bg-panel")}>
-        <div className={cn("mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-x-5 gap-y-2 font-mono text-[11px] uppercase sm:text-xs", menu ? "text-ice/75" : "text-muted-foreground")}>
+        <div className={cn("mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-x-5 gap-y-2 font-mono text-[11px] uppercase sm:text-xs", menu ? "text-ice-label" : "text-muted-foreground")}>
           <img src={logo} alt={`SIM-PCR — ${section}`} className="h-8 w-8 shrink-0 sm:h-9 sm:w-9" />
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 tabular-nums">
             <span className="whitespace-nowrap">{t.status.block} <strong className={cn("ml-1 font-medium", menu ? "text-ice-soft" : "text-foreground")}>{temp.toFixed(1)} °C</strong></span>
@@ -63,7 +63,7 @@ export function StatusBars({ section, menu = false, children }: { section: strin
       </div>
 
       <footer className={cn("z-20 w-full shrink-0 border-t px-5 py-3 sm:px-8", menu ? "border-ice/15 bg-menu-bg" : "border-border bg-panel")}>
-        <div className={cn("mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-x-8 gap-y-3 font-mono text-[11px] uppercase sm:text-xs", menu ? "text-ice/65" : "text-muted-foreground")}>
+        <div className={cn("mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-x-8 gap-y-3 font-mono text-[11px] uppercase sm:text-xs", menu ? "text-ice-label" : "text-muted-foreground")}>
           <p className="min-w-0 truncate">{t.status.program} <span className={cn("ml-1", menu ? "text-ice-soft" : "text-foreground")}>{program?.name ?? "—"}</span></p>
           <div className="flex flex-wrap gap-x-6 gap-y-2 tabular-nums">
             <span className="whitespace-nowrap">{t.status.elapsed} <strong className={cn("ml-1 font-medium", menu ? "text-ice-soft" : "text-foreground")}>{displayTime(elapsed)}</strong></span>

@@ -98,7 +98,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   head: () => ({
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1, user-scalable=no" },
+      { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "theme-color", content: "#1a1d22" },
       { title: "Simulador de Termociclador PCR" },
       { name: "description", content: "Simulador educativo de termociclador para pantallas táctiles, sin conexión." },

@@ -52,6 +52,7 @@
   /* Menú principal: esferas de laboratorio en azul hielo. */
   --color-ice: var(--ice);
   --color-ice-soft: var(--ice-soft);
+  --color-ice-label: var(--ice-label);
   --color-bubble: var(--bubble);
   --color-menu-bg: var(--menu-bg);
   --font-display: "Space Grotesk", ui-sans-serif, sans-serif;
@@ -75,7 +76,7 @@
   --secondary: oklch(0.28 0.012 250);
   --secondary-foreground: oklch(0.93 0.005 250);
   --muted: oklch(0.26 0.01 250);
-  --muted-foreground: oklch(0.68 0.015 250);
+  --muted-foreground: oklch(0.78 0.015 250);
   --accent: oklch(0.3 0.015 250);
   --accent-foreground: oklch(0.95 0.005 250);
   --destructive: oklch(0.62 0.21 25);
@@ -100,6 +101,8 @@
   /* Paleta del menú: azul hielo sobre carbón casi negro. */
   --ice: oklch(0.76 0.1 258);
   --ice-soft: oklch(0.94 0.01 265);
+  /* Texto secundario del menú: conserva el azul hielo pero supera 4,5:1 sobre el fondo. */
+  --ice-label: oklch(0.82 0.09 258);
   --bubble: oklch(0.2 0.01 265);
   --menu-bg: oklch(0.14 0.005 265);
   --sphere-shadow: inset 0 0 35px oklch(0.76 0.1 258 / 0.06);
@@ -137,6 +140,7 @@
   --run-foreground: oklch(0.98 0.02 148);
   --ice: oklch(0.5 0.13 258);
   --ice-soft: oklch(0.25 0.03 265);
+  --ice-label: oklch(0.45 0.13 258);
   --bubble: oklch(0.98 0.005 265);
   --menu-bg: oklch(0.95 0.008 265);
   --sphere-shadow: inset 0 0 35px oklch(0.5 0.13 258 / 0.08), 0 6px 20px oklch(0.4 0.05 258 / 0.08);
