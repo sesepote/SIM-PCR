@@ -1,0 +1,75 @@
+{
+  "id": "6zi47jpi35d3",
+  "name": "Programa nuevo",
+  "description": "35 ciclos, gradiente de 50 a 60 °C",
+  "lidTemp": 105,
+  "lidHeatingEnabled": true,
+  "sampleVolume": 50,
+  "rampRate": 3.5,
+  "stages": [
+    {
+      "id": "hitsca2j35d3",
+      "repeats": 1,
+      "steps": [
+        {
+          "id": "g49wgaym35d3",
+          "label": "Desnaturalización inicial",
+          "temp": 95,
+          "time": 180
+        }
+      ]
+    },
+    {
+      "id": "46crdxjd35d3",
+      "repeats": 35,
+      "steps": [
+        {
+          "id": "f7o6xdos35d3",
+          "label": "Desnaturalización",
+          "temp": 95,
+          "time": 30
+        },
+        {
+          "id": "d4o9q4zf35d3",
+          "label": "Anillamiento",
+          "temp": 55,
+          "time": 30,
+          "gradient": {
+            "low": 50,
+            "high": 60
+          }
+        },
+        {
+          "id": "9p9w57wy35d3",
+          "label": "Extensión",
+          "temp": 72,
+          "time": 60
+        }
+      ]
+    },
+    {
+      "id": "wvt75ggp35d3",
+      "repeats": 1,
+      "steps": [
+        {
+          "id": "nhhxb8l935d3",
+          "label": "Extensión final",
+          "temp": 72,
+          "time": 300
+        }
+      ]
+    },
+    {
+      "id": "ye5s8htj35d3",
+      "repeats": 1,
+      "steps": [
+        {
+          "id": "62kon68e35d3",
+          "label": "Conservación",
+          "temp": 4,
+          "time": 0
+        }
+      ]
+    }
+  ]
+}
