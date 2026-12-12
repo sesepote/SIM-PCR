@@ -20,3 +20,4 @@
 - [x] Estabilizar el menú de inicio y comprobar carga de fuentes, idiomas y desplazamiento en móvil y escritorio.
 - [x] Usar h1 en la esfera central sin cambiar su aspecto; añadir nosniff y autorizar el marco IONOS sin una CSP de recursos.
 - [x] Escapar caracteres nulos del HTML y verificar navegación y pruebas sin alterar los identificadores de TanStack.
+- [x] Añadir modo chasis a pantalla completa en los ejercicios y comprobar edición, regreso y verificación en móvil y escritorio.

@@ -25,6 +25,7 @@
 - Loop ranges use global column indices and a shared pure regrouping function in src/lib/pcr/ so graphical resizing and the dialog preserve identical step order and stage semantics.
 - Master mix controls are shared by the calculator and exercises, reporting settings to pure practice evaluation so both screens use identical chemistry and volume calculations.
 - Exercise drafts stay local to their workspace and do not modify the active instrument program, so practice cannot interrupt a thermocycler run.
+- ExerciseChassis is a fullscreen presentation of the exercise draft using shared ChassisScreen callbacks; nest NumPad inside its dialog so edits stay accessible without touching instrument execution.
 - Exercise authoring uses the shared ManualMix tube UI and optional teacher-authored rows/totals; legacy calculator-derived solutions are converted only in the editor, so old JSON remains compatible and public exercise data never includes solution volumes.
 - Teacher login accepts typed credentials without a public account-list server function, so signed-out visitors cannot enumerate teacher names through the app.
 - UI text goes through `useTr()` (`src/lib/i18n/tr.ts`) with Spanish phrases as keys and `{x}` templates in `phrases.ts` ([en, gl]); dynamic strings from `src/lib/pcr/` are translated at render by template matching, so the PCR engine stays language-free. A test fails if a literal `tr("…")` lacks a translation.

@@ -10,7 +10,7 @@ describe("cuenta docente de Mariña", () => {
     const marina = teachers.find(t => t.usuario === "Mariña");
     expect(mario).toBeDefined();
     expect(marina).toBeDefined();
-    expect(marina?.nombre).toBe("Mariña");
+    expect(marina?.nombre).toBe("Mariña Fontenla");
     expect(marina?.salt).toBe(mario?.salt);
     expect(marina?.iter).toBe(mario?.iter);
     expect(marina?.hash).toBe(mario?.hash);

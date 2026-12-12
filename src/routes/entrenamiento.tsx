@@ -12,6 +12,9 @@ import { useT } from "@/lib/i18n";
 import { useTr } from "@/lib/i18n/tr";
 import { StatusBars } from "@/components/sim/StatusBars";
 import { ThermalProfile, type StepPosition } from "@/components/sim/ThermalProfile";
+import { ThermocyclerIcon } from "@/components/sim/ThermocyclerIcon";
+import { ExerciseChassis } from "@/components/sim/ExerciseChassis";
+import { Dialog, DialogTrigger } from "@/components/ui/dialog";
 import { ManualMixEditor } from "@/components/sim/ManualMixEditor";
 import { ManualMix } from "@/components/sim/ManualMix";
 import { ScientistReaction, preloadReactionVideos } from "@/components/sim/ScientistReaction";
@@ -122,10 +125,11 @@ function Exercises() {
 
 
 /** Gráfico editable compartido por el alumno y el creador de ejercicios. */
-function EditableProfile({ program, onChange, volume }: { program: Program; onChange: (p: Program) => void; volume?: number | undefined }) {
+function EditableProfile({ program, onChange, volume, allowChassis = false }: { program: Program; onChange: (p: Program) => void; volume?: number | undefined; allowChassis?: boolean }) {
   const [selected, setSelected] = useState<StepPosition>({ si: 0, pi: 0 });
   const [pad, setPad] = useState<NumPadRequest | null>(null);
   const [renaming, setRenaming] = useState<StepPosition | null>(null);
+  const [chassis, setChassis] = useState(false);
   const tr = useTr();
   const mapStep = (pos: StepPosition, patch: object) => onChange({ ...program, stages: program.stages.map((s, si) => si !== pos.si ? s : { ...s, steps: s.steps.map((p, pi) => pi !== pos.pi ? p : { ...p, ...patch }) }) });
   const edit = (pos: StepPosition, kind: "temp" | "time") => {
@@ -134,13 +138,19 @@ function EditableProfile({ program, onChange, volume }: { program: Program; onCh
     setPad({ title: `${tr(step.label)} · ${tr(kind === "temp" ? "temperatura" : "duración")}`, value: kind === "temp" ? step.temp : step.time, unit: kind === "temp" ? "°C" : "s", time: kind === "time", allowDecimal: kind === "temp", min: kind === "temp" ? 4 : 0, max: kind === "temp" ? 105 : 36000,
       onConfirm: value => mapStep(pos, { [kind]: value }) });
   };
-  return <section aria-label={tr("Gráfico del termociclador")}>
-    <ThermalProfile showHeader={false} program={{ ...program, sampleVolume: volume ?? program.sampleVolume }} selected={selected} onSelect={setSelected} locked={false} onTemperature={pos => edit(pos, "temp")} onTime={pos => edit(pos, "time")} onRename={setRenaming} onCycles={si => {
+  const editCycles = (si: number) => {
       const stage = program.stages[si]; if (!stage) return;
       setPad({ title: tr("Número de ciclos"), value: stage.repeats, unit: "×", min: 2, max: 99, onConfirm: value => onChange({ ...program, stages: program.stages.map((s, i) => i === si ? { ...s, repeats: Math.round(value) } : s) }) });
-    }} onLoopRange={(si, start, end) => { const stage = program.stages[si]; if (stage) onChange(setLoopRange(program, stage.id, start, end, stage.repeats)); }} />
+  };
+  const displayProgram = { ...program, sampleVolume: volume ?? program.sampleVolume };
+  return <section aria-label={tr("Gráfico del termociclador")}>
+    <Dialog open={chassis} onOpenChange={open => { setChassis(open); if (!open) setPad(null); }}>
+      {allowChassis && <div className="mb-3 flex justify-end"><DialogTrigger asChild><Button variant="outline" className="h-12"><ThermocyclerIcon />{tr("Modo chasis")}</Button></DialogTrigger></div>}
+      {chassis && <ExerciseChassis program={displayProgram} selected={selected} onSelect={setSelected} onTemperature={pos => edit(pos, "temp")} onTime={pos => edit(pos, "time")} onCycles={editCycles}><NumPad req={pad} onClose={() => setPad(null)} /></ExerciseChassis>}
+    </Dialog>
+    <ThermalProfile showHeader={false} program={displayProgram} selected={selected} onSelect={setSelected} locked={false} onTemperature={pos => edit(pos, "temp")} onTime={pos => edit(pos, "time")} onRename={setRenaming} onCycles={editCycles} onLoopRange={(si, start, end) => { const stage = program.stages[si]; if (stage) onChange(setLoopRange(program, stage.id, start, end, stage.repeats)); }} />
     {renaming && <StepNameDialog current={program.stages[renaming.si]?.steps[renaming.pi]?.label ?? ""} suggestion={suggestionFor(program, renaming.si, renaming.pi)} onPick={label => { mapStep(renaming, { label }); setRenaming(null); }} onClose={() => setRenaming(null)} />}
-    <NumPad req={pad} onClose={() => setPad(null)} />
+    {!chassis && <NumPad req={pad} onClose={() => setPad(null)} />}
   </section>;
 }
 
@@ -169,7 +179,7 @@ function ExerciseWorkspace({ exercise, onBack }: { exercise: PublicCase; onBack:
   return <div className="space-y-5 p-4 sm:p-6">
     {animating && result && <ScientistReaction score={result.score} onClose={endAnimation} />}
     <div className="flex flex-wrap items-center justify-between gap-3"><Button variant="outline" className="h-12" onClick={onBack}><ChevronLeft /> {tr("Todos los ejercicios")}</Button></div>
-    {showCycler && <EditableProfile program={program} onChange={updateProgram} volume={exercise.volume} />}
+    {showCycler && <EditableProfile program={program} onChange={updateProgram} volume={exercise.volume} allowChassis />}
     {showMix && <section aria-label={tr("Mezcla de reacción y master mix")} className={cn("space-y-3", showCycler && "border-t pt-5")}><h2 className="font-display text-xl text-ice">{tr("Mezcla de reacción y master mix")}</h2><ManualMix reagents={exercise.reagents} volume={exercise.volume} answer={answer} onChange={updateAnswer} celebrate={celebrate} /></section>}
     <section aria-labelledby="exercise-statement" className="space-y-5 border-y py-5">
       <h2 id="exercise-statement" className="font-display text-xl text-ice">{tr("Enunciado")}</h2>

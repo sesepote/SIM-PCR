@@ -6,6 +6,11 @@
 type Entry = readonly [en: string, gl: string];
 
 export const PHRASES: Record<string, Entry> = {
+  "Volver al ejercicio": ["Back to exercise", "Volver ao exercicio"],
+  "Toca las temperaturas, los tiempos o GOTO para configurar el ejercicio.": ["Tap temperatures, times or GOTO to configure the exercise.", "Toca as temperaturas, os tempos ou GOTO para configurar o exercicio."],
+  "Columna {n}": ["Column {n}", "Columna {n}"],
+  "Temperatura · Columna {n}": ["Temperature · Column {n}", "Temperatura · Columna {n}"],
+  "Tiempo · Columna {n}": ["Time · Column {n}", "Tempo · Columna {n}"],
   // --- Comunes ---
   "Cerrar": ["Close", "Pechar"],
   "Cancelar": ["Cancel", "Cancelar"],
